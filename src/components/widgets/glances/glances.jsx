@@ -17,8 +17,14 @@ function convertToFahrenheit(t) {
   return (t * 9) / 5 + 32;
 }
 
-function getCpuSensorLabels(options) {
-  return [...defaultCpuSensorLabels, options.cpuSensorLabel].filter(Boolean);
+function getCpuSensors(sensors, { cpuSensorExactLabel, cpuSensorLabel }) {
+  if (cpuSensorExactLabel != null) {
+    const sensor = sensors?.find((s) => s.type === "temperature_core" && s.label === cpuSensorExactLabel);
+    return sensor ? [sensor] : [];
+  }
+
+  const labels = [...defaultCpuSensorLabels, cpuSensorLabel].filter(Boolean);
+  return sensors?.filter((s) => s.type === "temperature_core" && labels.some((label) => s.label.startsWith(label)));
 }
 
 export default function Widget({ options }) {
@@ -60,11 +66,8 @@ export default function Widget({ options }) {
   const unit = options.units === "imperial" ? "fahrenheit" : "celsius";
   let mainTemp = 0;
   let maxTemp = 80;
-  const cpuSensorLabels = getCpuSensorLabels(options);
-  const cpuSensors = data.sensors?.filter(
-    (s) => cpuSensorLabels.some((label) => s.label.startsWith(label)) && s.type === "temperature_core",
-  );
-  if (options.cputemp && cpuSensors) {
+  const cpuSensors = getCpuSensors(data.sensors, options);
+  if (options.cputemp && cpuSensors?.length) {
     try {
       mainTemp = cpuSensors.reduce((acc, s) => acc + s.value, 0) / cpuSensors.length;
       maxTemp = Math.max(

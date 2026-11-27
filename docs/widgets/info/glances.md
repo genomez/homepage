@@ -17,6 +17,7 @@ The Glances widget allows you to monitor the resources (CPU, memory, storage, te
     mem: true # optional, enabled by default, disable by setting to false
     cputemp: true # disabled by default
     cpuSensorLabel: Package id # optional additional cputemp sensor label prefix
+    # cpuSensorExactLabel: Package id 0 # optional exact cputemp sensor label
     unit: imperial # optional for temp, default is metric
     uptime: true # disabled by default
     disk: / # disabled by default, use mount point of disk(s) in glances. Can also be a list (see below)
@@ -26,6 +27,8 @@ The Glances widget allows you to monitor the resources (CPU, memory, storage, te
 ```
 
 The built-in `cputemp` sensor matching already checks common prefixes such as `cpu_thermal`, `Core`, `Tctl`, and `Temperature`. Use `cpuSensorLabel` to add your own Glances sensor label prefix when your system reports CPU temperatures under a different name.
+
+Use `cpuSensorExactLabel` with `cputemp: true` to display a single CPU temperature sensor, such as `Package id 0`. The label is case-sensitive and takes precedence over all prefixes, including `cpuSensorLabel`. If no CPU temperature sensor has that exact label, the widget omits the temperature field.
 
 Multiple disks can be specified as:
 

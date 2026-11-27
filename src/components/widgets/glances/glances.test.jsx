@@ -120,14 +120,18 @@ describe("components/widgets/glances", () => {
     expect(screen.getByRole("link")).toHaveClass("expanded");
   });
 
-  it("renders temperature for custom cpu sensor labels", () => {
+  it("includes custom cpu sensor label prefixes in the default average", () => {
     useSWR.mockReturnValue({
       data: {
         cpu: { total: 1 },
         load: { min15: 1 },
         mem: { available: 1, total: 1, percent: 1 },
         fs: [],
-        sensors: [{ label: "Package id 0", type: "temperature_core", value: 42, warning: 90 }],
+        sensors: [
+          { label: "Core 0", type: "temperature_core", value: 30, warning: 100 },
+          { label: "Core 1", type: "temperature_core", value: 51, warning: 100 },
+          { label: "Package id 0", type: "temperature_core", value: 42, warning: 90 },
+        ],
       },
       error: undefined,
     });
@@ -136,8 +140,58 @@ describe("components/widgets/glances", () => {
       settings: { target: "_self" },
     });
 
-    expect(screen.getByText("42")).toBeInTheDocument();
+    expect(screen.getByText("41")).toBeInTheDocument();
     expect(screen.getByText("glances.temp")).toBeInTheDocument();
+  });
+
+  it("uses the exact cpu sensor reading and warning in place of the prefix average", () => {
+    useSWR.mockReturnValue({
+      data: {
+        sensors: [
+          { label: "Core 0", type: "temperature_core", value: 30, warning: 100 },
+          { label: "Core 1", type: "temperature_core", value: 51, warning: 100 },
+          { label: "Package id 0 backup", type: "temperature_core", value: 76, warning: 88 },
+          { label: "Package id 0", type: "temperature_hdd", value: 99, warning: 111 },
+          { label: "Package id 0", type: "temperature_core", value: 42, warning: 90 },
+        ],
+      },
+    });
+
+    renderWithProviders(
+      <Glances
+        options={{
+          cpu: false,
+          mem: false,
+          cputemp: true,
+          cpuSensorLabel: "Package id",
+          cpuSensorExactLabel: "Package id 0",
+          expanded: true,
+        }}
+      />,
+    );
+
+    expect(screen.getByText("42")).toBeInTheDocument();
+    expect(screen.getByText("90")).toBeInTheDocument();
+  });
+
+  it("omits temperature when the exact label has no case-sensitive cpu sensor match", () => {
+    useSWR.mockReturnValue({
+      data: {
+        cpu: { total: 1 },
+        load: { min15: 1 },
+        sensors: [
+          { label: "Core 0", type: "temperature_core", value: 30, warning: 100 },
+          { label: "Package id 0", type: "temperature_core", value: 42, warning: 90 },
+          { label: "package id 0", type: "temperature_hdd", value: 99, warning: 111 },
+        ],
+      },
+    });
+
+    const options = { mem: false, cputemp: true, cpuSensorLabel: "Package id", cpuSensorExactLabel: "package id 0" };
+    renderWithProviders(<Glances options={options} />);
+
+    expect(screen.queryByText("glances.temp")).not.toBeInTheDocument();
+    expect(screen.getByText("glances.cpu")).toBeInTheDocument();
   });
 
   it("renders disk resources for an array of mount points and filters missing mounts", () => {
