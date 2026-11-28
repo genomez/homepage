@@ -61,6 +61,7 @@ nav:
           - widgets/services/diskstation.md
           - widgets/services/dispatcharr.md
           - widgets/services/dockhand.md
+          - widgets/services/dockwatch.md
           - widgets/services/downloadstation.md
           - widgets/services/duplicati.md
           - widgets/services/emby.md

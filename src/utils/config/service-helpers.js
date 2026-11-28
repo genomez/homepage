@@ -675,7 +675,7 @@ export function cleanServiceGroups(groups) {
         if (type === "openwrt") {
           if (interfaceName) widget.interfaceName = interfaceName;
         }
-        if (type === "customapi") {
+        if (["customapi", "dockwatch"].includes(type)) {
           if (mappings) widget.mappings = mappings;
           if (display) widget.display = display;
           if (refreshInterval) widget.refreshInterval = refreshInterval;

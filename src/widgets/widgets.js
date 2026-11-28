@@ -27,6 +27,7 @@ import develancacheui from "./develancacheui/widget";
 import diskstation from "./diskstation/widget";
 import dispatcharr from "./dispatcharr/widget";
 import dockhand from "./dockhand/widget";
+import dockwatch from "./dockwatch/widget";
 import downloadstation from "./downloadstation/widget";
 import duplicati from "./duplicati/widget";
 import emby from "./emby/widget";
@@ -192,6 +193,7 @@ const widgets = {
   duplicati,
   dispatcharr,
   dockhand,
+  dockwatch,
   downloadstation,
   emby,
   esphome,

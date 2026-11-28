@@ -493,6 +493,33 @@ describe("utils/config/service-helpers", () => {
     expect(widgets.find((w) => w.type === "lubelogger")).toEqual(expect.objectContaining({ vehicleID: 12 }));
   });
 
+  it("cleanServiceGroups retains DockWatch mappings while keeping connection settings private", async () => {
+    const { cleanServiceGroups } = await import("./service-helpers");
+    const mappings = [{ field: "response.status.nonRunning", label: "Non-running", format: "number" }];
+    const [group] = cleanServiceGroups([
+      {
+        name: "Core",
+        services: [
+          {
+            name: "DockWatch",
+            widget: {
+              type: "dockwatch",
+              url: "http://dockwatch.example/api/stats/overview",
+              headers: { "X-Test-Key": "test-key" },
+              mappings,
+              refreshInterval: 5000,
+            },
+          },
+        ],
+      },
+    ]);
+
+    const [widget] = group.services[0].widgets;
+    expect(widget).toMatchObject({ type: "dockwatch", mappings, refreshInterval: 5000 });
+    expect(widget).not.toHaveProperty("url");
+    expect(widget).not.toHaveProperty("headers");
+  });
+
   it("cleanServiceGroups removes calendar integration urls from frontend widget payload", async () => {
     const mod = await import("./service-helpers");
     const { cleanServiceGroups } = mod;
