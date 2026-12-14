@@ -263,7 +263,8 @@
         "download": "下载速率",
         "upload": "上传速率",
         "leech": "下载中",
-        "seed": "做种"
+        "seed": "做种",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",
@@ -491,7 +492,8 @@
         "version": "版本",
         "status": "状态",
         "up": "在线",
-        "down": "离线"
+        "down": "离线",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "已读",

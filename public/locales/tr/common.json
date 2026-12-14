@@ -263,7 +263,8 @@
         "download": "İndirme",
         "upload": "Gönderme",
         "leech": "İndirilen",
-        "seed": "Gönderilen"
+        "seed": "Gönderilen",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",
@@ -491,7 +492,8 @@
         "version": "Sürüm",
         "status": "Durum",
         "up": "Çevrimiçi",
-        "down": "Çevrimdışı"
+        "down": "Çevrimdışı",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Okunmuş",

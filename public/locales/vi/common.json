@@ -263,7 +263,8 @@
         "download": "Tải xuống",
         "upload": "Tải lên",
         "leech": "Leecher",
-        "seed": "Seeder"
+        "seed": "Seeder",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",
@@ -491,7 +492,8 @@
         "version": "Version",
         "status": "Status",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Read",
